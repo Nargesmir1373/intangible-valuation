@@ -1,113 +1,93 @@
 <template>
-  <!-- اضافه کردن پس‌زمینه داینامیک در اینجا -->
   <main
-    class="questions-page min-h-screen w-full flex flex-col justify-between items-center text-white py-4 px-4 relative overflow-hidden select-none"
+    class="questions-page min-h-screen w-full flex flex-col justify-between items-center text-white py-4 px-4 relative overflow-hidden select-none bg-cover bg-center bg-no-repeat"
     dir="rtl"
+    :style="{ backgroundImage: `url(${bg})` }"
   >
-    <!-- لایه رویی برای بهتر خوانده شدن متن‌ها روی تصویر پس‌زمینه -->
-    <div class="absolute inset-0 bg-black/30 pointer-events-none z-0"></div>
+    <div class="absolute inset-0 bg-slate-950/35 pointer-events-none z-0"></div>
 
     <!-- هدر بالا -->
     <header
-      class="w-full max-w-[1000px] flex justify-between items-center z-10 px-4 md:px-0 relative mb-4"
+      class="w-full max-w-[1120px] flex justify-between items-center z-10 px-2 md:px-0 relative mb-6"
     >
-      <div class="flex items-center gap-3">
-        <div
-          class="w-10 h-10 bg-blue-950/50 rounded-xl border border-cyan-500/30 flex items-center justify-center p-1 shadow-neon-sm backdrop-blur-md"
-        >
-          <span class="text-cyan-400 font-bold text-[9px]">آرمانی</span>
-        </div>
-      </div>
-
+      <!-- عنوان -->
       <h1
-        class="text-base md:text-xl font-black text-center text-transparent bg-clip-text bg-gradient-to-l from-white via-cyan-100 to-cyan-300 text-glow-blue hidden sm:block"
+        class="text-sm md:text-xl font-black text-center text-transparent bg-clip-text bg-gradient-to-l from-white via-cyan-100 to-cyan-300 text-glow-blue"
       >
         سامانه جامع ارزش گذاری دارایی های نامشهود
       </h1>
 
+      <!-- لوگو سمت راست -->
       <div
-        class="w-10 h-10 rounded-xl bg-blue-950/40 border border-cyan-500/50 flex items-center justify-center shadow-neon-md backdrop-blur-md"
+        class="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-white/5 border border-cyan-400/20 backdrop-blur-xl flex items-center justify-center shadow-[0_0_25px_rgba(34,211,238,0.2)] p-2"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="w-5 h-5 text-cyan-400 animate-pulse"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699-7.31c-.162.162-.315.33-.459.505a12.965 12.965 0 0 0-2.07 1.35M2.397 18.028H4.8v2.403H2.397v-2.403Z"
-          />
-        </svg>
+        <img :src="logo" alt="لوگو" class="max-w-full max-h-full object-contain" />
       </div>
     </header>
 
     <!-- کانتینر اصلی محتوا -->
     <div class="w-full flex-1 flex justify-center items-center my-2 z-10 relative">
       <Transition name="fade-slide" mode="out-in">
-        <!-- بخش لاگین (بدون تغییر در منطق) -->
+        <!-- بخش لاگین -->
         <section
           v-if="showLoginRequired"
           key="login-section"
-          class="w-full max-w-[460px] glass-card rounded-2xl p-6 border border-cyan-500/20 shadow-neon-lg relative z-20"
+          class="w-full max-w-[520px] glass-card rounded-[28px] p-7 md:p-8 relative z-20"
         >
-          <h2 class="text-xl font-black text-center text-cyan-300 text-glow-blue mb-6">
+          <h2 class="text-xl md:text-2xl font-black text-center text-cyan-300 text-glow-blue mb-7">
             {{ isRegisterMode ? 'ثبت نام در سامانه' : 'ورود به حساب کاربری' }}
           </h2>
+
           <form @submit.prevent="handleAuth" class="space-y-4">
-            <div class="flex flex-col gap-1">
+            <div
+              class="flex items-center border border-white/10 rounded-xl bg-white/[0.04] focus-within:border-cyan-400/60 transition-all duration-300 overflow-hidden h-[48px]"
+            >
               <div
-                class="flex items-center border border-cyan-950 rounded-xl bg-[#040f25]/50 focus-within:border-cyan-400 focus-within:shadow-neon-sm transition-all duration-300 overflow-hidden h-[46px]"
+                class="flex items-center px-3 h-full bg-white/[0.03] border-l border-white/10 text-slate-300 min-w-[110px] justify-center"
               >
-                <div
-                  class="flex items-center gap-1.5 px-3 h-full bg-cyan-950/40 border-l border-cyan-950/50 text-slate-300 min-w-[110px] justify-center"
-                >
-                  <span class="text-xs font-semibold whitespace-nowrap">نام کاربری:</span>
-                </div>
-                <input
-                  type="text"
-                  v-model="username"
-                  required
-                  placeholder="شماره همراه یا ایمیل"
-                  class="flex-1 bg-transparent px-3 h-full outline-none text-slate-200 placeholder-slate-600 text-xs text-right"
-                />
+                <span class="text-xs font-semibold whitespace-nowrap">نام کاربری:</span>
               </div>
+              <input
+                type="text"
+                v-model="username"
+                required
+                placeholder="شماره همراه یا ایمیل"
+                class="flex-1 bg-transparent px-3 h-full outline-none text-slate-200 placeholder-slate-500 text-xs text-right"
+              />
             </div>
-            <div class="flex flex-col gap-1">
+
+            <div
+              class="flex items-center border border-white/10 rounded-xl bg-white/[0.04] focus-within:border-cyan-400/60 transition-all duration-300 overflow-hidden h-[48px]"
+            >
               <div
-                class="flex items-center border border-cyan-950 rounded-xl bg-[#040f25]/50 focus-within:border-cyan-400 focus-within:shadow-neon-sm transition-all duration-300 overflow-hidden h-[46px]"
+                class="flex items-center px-3 h-full bg-white/[0.03] border-l border-white/10 text-slate-300 min-w-[110px] justify-center"
               >
-                <div
-                  class="flex items-center gap-1.5 px-3 h-full bg-cyan-950/40 border-l border-cyan-950/50 text-slate-300 min-w-[110px] justify-center"
-                >
-                  <span class="text-xs font-semibold whitespace-nowrap">رمز عبور:</span>
-                </div>
-                <input
-                  type="password"
-                  v-model="password"
-                  required
-                  placeholder="رمز عبور"
-                  class="flex-1 bg-transparent px-3 h-full outline-none text-slate-200 placeholder-slate-600 text-xs text-right"
-                />
+                <span class="text-xs font-semibold whitespace-nowrap">رمز عبور:</span>
               </div>
+              <input
+                type="password"
+                v-model="password"
+                required
+                placeholder="رمز عبور"
+                class="flex-1 bg-transparent px-3 h-full outline-none text-slate-200 placeholder-slate-500 text-xs text-right"
+              />
             </div>
-            <div class="pt-2 space-y-3">
+
+            <div class="pt-3 space-y-3">
               <button
                 type="submit"
                 :disabled="authLoading"
-                class="w-full h-[46px] rounded-xl bg-gradient-to-l from-cyan-500 to-blue-600 border border-cyan-400 text-white font-bold shadow-neon-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-xs"
+                class="w-full h-[48px] rounded-xl bg-gradient-to-l from-cyan-500 to-blue-600 border border-cyan-300/40 text-white font-bold shadow-neon-lg hover:brightness-110 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-sm"
               >
                 <span v-if="authLoading" class="loader-spinner"></span>
                 <span v-else>{{ isRegisterMode ? 'ثبت نام و ادامه' : 'ورود به حساب کاربری' }}</span>
               </button>
-              <div class="flex justify-between items-center text-[10px] px-1 font-bold">
+
+              <div class="flex justify-between items-center text-[11px] px-1 font-bold">
                 <button
                   type="button"
                   @click="cancelLogin"
-                  class="text-slate-400 hover:text-cyan-400"
+                  class="text-slate-400 hover:text-cyan-400 transition"
                 >
                   برگشت
                 </button>
@@ -123,95 +103,99 @@
           </form>
         </section>
 
-        <!-- بخش سوالات (مستطیل کشیده و فونت ریز) -->
+        <!-- بخش سوالات -->
         <section
           v-else
           key="question-section"
-          class="w-full max-w-[700px] glass-card rounded-2xl p-5 md:p-7 relative flex flex-col justify-between border border-cyan-500/20 shadow-neon-lg z-20"
+          class="w-full max-w-[860px] glass-card rounded-[30px] p-6 md:p-8 relative flex flex-col justify-between z-20"
         >
           <div
-            class="absolute -top-4.5 left-1/2 -translate-x-1/2 bg-[#020b1e]/90 border border-cyan-500/50 px-5 py-1 rounded-full text-xs font-semibold text-cyan-400 shadow-neon-sm z-30"
+            class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#061224]/90 border border-cyan-400/40 px-5 py-1.5 rounded-full text-xs font-semibold text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.25)] z-30 backdrop-blur-md"
           >
             سوال {{ currentQuestionIndex + 1 }} از {{ questions.length }}
           </div>
 
           <!-- پیشرفت -->
-          <div class="w-full mt-1 mb-5 relative z-20">
+          <div class="w-full mt-3 mb-6 relative z-20">
             <div
-              class="w-full h-2 bg-blue-950/80 rounded-full border border-cyan-950 p-[1px] relative overflow-hidden"
+              class="w-full h-2.5 bg-white/[0.05] rounded-full border border-white/10 p-[2px] relative overflow-hidden"
             >
               <div
                 class="h-full bg-gradient-to-l from-cyan-400 to-blue-600 rounded-full transition-all duration-500 ease-out relative"
                 :style="{ width: `${progressPercentage}%` }"
-              >
-                <div
-                  class="absolute top-0 left-0 w-3 h-full bg-white rounded-full shadow-[0_0_10px_#fff] animate-pulse"
-                ></div>
-              </div>
+              ></div>
             </div>
           </div>
 
-          <!-- متن سوال ریز -->
+          <!-- متن سوال -->
           <div
-            class="min-h-[50px] flex items-center justify-center text-center px-2 mb-5 relative z-20"
+            class="min-h-[72px] flex items-center justify-center text-center px-3 mb-6 relative z-20"
           >
-            <h2 class="text-base md:text-lg font-bold text-slate-100 leading-normal">
+            <h2 class="text-lg md:text-xl font-bold text-slate-100 leading-9">
               {{ currentQuestion.text }}
             </h2>
           </div>
 
-          <!-- گزینه‌ها ریز -->
-          <div class="space-y-2.5 mb-6 relative z-20">
+          <!-- گزینه‌ها -->
+          <div class="space-y-3 mb-7 relative z-20">
             <div
               v-for="(option, index) in currentQuestion.options"
               :key="index"
               @click.stop="selectOption(option.id)"
-              class="option-card group w-full py-2.5 px-4 rounded-xl flex items-center justify-between cursor-pointer transition-all duration-300 border bg-[#040f25]/40 select-none"
+              class="option-card group w-full py-3.5 px-4 md:px-5 rounded-2xl flex items-center justify-between cursor-pointer transition-all duration-300 border select-none"
               :class="[
                 selectedAnswerId === option.id
-                  ? 'border-cyan-400 shadow-neon-sm bg-[#041635]/80'
-                  : 'border-cyan-950 hover:border-cyan-700/50',
+                  ? 'border-cyan-400 bg-cyan-900/20 shadow-[0_0_20px_rgba(34,211,238,0.2)]'
+                  : 'border-white/10 bg-white/[0.04] hover:bg-white/[0.07] hover:border-cyan-400/30',
               ]"
             >
               <span
-                class="text-xs md:text-sm font-medium"
+                class="text-sm md:text-base"
                 :class="[
-                  selectedAnswerId === option.id ? 'text-cyan-300 font-bold' : 'text-slate-300',
+                  selectedAnswerId === option.id ? 'text-cyan-200 font-bold' : 'text-slate-200',
                 ]"
               >
                 {{ option.text }}
               </span>
+
               <div
-                class="relative w-4 h-4 rounded-full border border-slate-600 flex items-center justify-center"
+                class="relative w-5 h-5 rounded-full border border-slate-500 flex items-center justify-center bg-black/10"
               >
                 <div
-                  class="w-2 h-2 rounded-full bg-cyan-400 transition-all duration-300 scale-0"
-                  :class="{ 'scale-100 shadow-[0_0_6px_#22d3ee]': selectedAnswerId === option.id }"
+                  class="w-2.5 h-2.5 rounded-full bg-cyan-400 transition-all duration-300 scale-0"
+                  :class="{ 'scale-100 shadow-[0_0_8px_#22d3ee]': selectedAnswerId === option.id }"
                 ></div>
               </div>
             </div>
           </div>
 
-          <!-- دکمه‌های ناوبری تضمین شده -->
+          <!-- دکمه‌های ناوبری -->
           <div
-            class="flex justify-between items-center gap-4 mt-2 relative z-30 pointer-events-auto border-t border-cyan-500/10 pt-4"
+            class="flex justify-between items-center gap-4 mt-2 relative z-30 pointer-events-auto border-t border-white/10 pt-5"
           >
+            <!-- قبلی سمت راست -->
             <button
               @click.stop="prevQuestion"
               :disabled="isFirstQuestion"
-              class="nav-btn px-5 py-2.5 rounded-xl flex items-center gap-1.5 text-xs font-bold transition-all duration-300 border border-cyan-500/30"
-              :class="[isFirstQuestion ? 'opacity-30' : 'bg-[#040f25]/80 text-cyan-400']"
+              class="nav-btn px-6 py-3 rounded-xl flex items-center gap-1.5 text-sm font-bold transition-all duration-300 border order-1"
+              :class="[
+                isFirstQuestion
+                  ? 'opacity-30 border-white/10 text-slate-500'
+                  : 'bg-white/[0.05] text-cyan-300 border-cyan-400/20 hover:bg-white/[0.08]',
+              ]"
             >
               قبلی
             </button>
+
+            <!-- بعدی سمت چپ -->
             <button
               @click.stop="nextQuestion"
               :disabled="!selectedAnswerId"
-              class="nav-btn px-7 py-2.5 rounded-xl flex items-center gap-1.5 text-xs font-bold transition-all duration-300 border"
+              class="nav-btn px-8 py-3 rounded-xl flex items-center gap-1.5 text-sm font-bold transition-all duration-300 border order-2"
               :class="[
                 selectedAnswerId
-                  ? 'bg-gradient-to-l from-cyan-500 to-blue-600 text-white shadow-neon-lg'
-                  : 'opacity-40 text-slate-400',
+                  ? 'bg-gradient-to-l from-cyan-500 to-blue-600 text-white border-cyan-300/30 shadow-neon-lg hover:brightness-110'
+                  : 'opacity-40 text-slate-400 border-white/10',
               ]"
             >
               {{ isLastQuestion ? 'ثبت نهایی' : 'بعدی' }}
@@ -222,7 +206,7 @@
     </div>
 
     <footer class="w-full text-center z-10 py-1">
-      <p class="text-[10px] text-cyan-600/60 font-medium">
+      <p class="text-[10px] text-cyan-500/60 font-medium">
         تمامی حقوق برای شبکه نوآوری آرمانی محفوظ است
       </p>
     </footer>
@@ -231,13 +215,14 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import bg from '@/assets/Images/354a8a09-dd24-495a-9c81-677b838dc676.png'
+import logo from '@/assets/Images/لوگو.png'
 
 const isLoggedIn = ref(false)
 const showLoginRequired = ref(false)
 const isRegisterMode = ref(false)
 const username = ref('')
 const password = ref('')
-const confirmPassword = ref('')
 const authLoading = ref(false)
 
 const questions = ref([
@@ -247,16 +232,16 @@ const questions = ref([
     options: [
       { id: 'q1_1', text: 'بله، ثبت اختراع فعال دارد' },
       { id: 'q1_2', text: 'خیر، ثبت اختراعی انجام نشده' },
-      { id: 'q1_3', text: 'در حال اقدام برای ثبت رسمی' },
-      { id: 'q1_4', text: 'نامشخص / در حال بررسی' },
+      { id: 'q1_3', text: '	ثبت در اسناد حسابداری' },
+      { id: 'q1_4', text: '	خرید و فروش' },
     ],
   },
   {
     id: 2,
     text: 'هدف اصلی شما از فرآیند ارزش‌گذاری این دارایی چیست؟',
     options: [
-      { id: 'q2_1', text: 'خرید، فروش یا ادغام کامل فناوری' },
-      { id: 'q2_2', text: 'اعطای حق امتیاز استفاده (Licensing)' },
+      { id: 'q2_1', text: '	اعطای حق امتیاز' },
+      { id: 'q2_2', text: '	آورده غیرنقدی در شرکت (سهام قرارداد)' },
       { id: 'q2_3', text: 'پیگیری حقوقی نقض مالکیت فکری رقبا' },
       { id: 'q2_4', text: 'افزایش سرمایه و ثبت در اسناد رسمی' },
       { id: 'q2_5', text: 'آورده غیرنقدی در شرکت (سهام قرارداد)' },
@@ -296,23 +281,28 @@ const questions = ref([
 const currentQuestionIndex = ref(0)
 const answers = ref({})
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
+
 const selectedAnswerId = computed({
   get: () => answers.value[currentQuestion.value.id] || null,
   set: (val) => {
     answers.value[currentQuestion.value.id] = val
   },
 })
+
 const progressPercentage = computed(() =>
   Math.round(((currentQuestionIndex.value + 1) / questions.value.length) * 100),
 )
+
 const isFirstQuestion = computed(() => currentQuestionIndex.value === 0)
 const isLastQuestion = computed(() => currentQuestionIndex.value === questions.value.length - 1)
 
 function selectOption(id) {
   selectedAnswerId.value = id
 }
+
 function nextQuestion() {
   if (!selectedAnswerId.value) return
+
   if (currentQuestionIndex.value === 1 && !isLoggedIn.value) {
     showLoginRequired.value = true
   } else if (isLastQuestion.value) {
@@ -321,13 +311,16 @@ function nextQuestion() {
     currentQuestionIndex.value++
   }
 }
+
 function prevQuestion() {
   if (!isFirstQuestion.value) currentQuestionIndex.value--
 }
+
 function cancelLogin() {
   showLoginRequired.value = false
   currentQuestionIndex.value = 1
 }
+
 function handleAuth() {
   authLoading.value = true
   setTimeout(() => {
@@ -341,54 +334,55 @@ function handleAuth() {
 
 <style scoped>
 .questions-page {
-  /* تنظیم تصویر پس‌زمینه جدید شما */
-  background-image: url('/bg-space.png');
-  background-size: cover;
-  background-position: center;
   background-attachment: fixed;
-  background-color: #050b1d; /* فال‌بک رنگ تیره */
+  background-color: #020617;
 }
 
 .glass-card {
-  background: rgba(4, 15, 37, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(135deg, rgba(4, 15, 37, 0.7), rgba(10, 25, 50, 0.5));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(34, 211, 238, 0.25); /* حاشیه آبی نئونی محو */
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(34, 211, 238, 0.15),
+    /* هاله آبی نئونی */ inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.shadow-neon-lg {
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, 0.18),
+    0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
 }
 
 .fade-slide-enter-active,
 .fade-slide-leave-active {
   transition: all 0.3s ease;
 }
+
 .fade-slide-enter-from {
   opacity: 0;
   transform: translateY(10px);
 }
+
 .fade-slide-leave-to {
   opacity: 0;
   transform: translateY(-10px);
 }
 
-.shadow-neon-sm {
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
-}
-.shadow-neon-md {
-  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
-}
-.shadow-neon-lg {
-  box-shadow: 0 0 35px rgba(34, 211, 238, 0.15);
-}
-.text-glow-blue {
-  text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
-}
-
 .loader-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
   border-top-color: #fff;
   animation: spin 0.8s linear infinite;
 }
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
